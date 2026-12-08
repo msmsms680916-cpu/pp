@@ -33,7 +33,7 @@ svg{display:block}
 #hdr{flex:none;position:relative;z-index:5;background:#fff}
 .hd{display:flex;align-items:center;gap:4px;height:56px;padding:0 8px 0 16px;background:#fff}
 .brand{display:flex;align-items:center;gap:6px;flex:1;min-width:0;color:var(--ink)}
-.brand .ico{width:26px;height:26px;color:var(--blue);stroke-width:2.4}
+.brand .ico{width:28px;height:28px;stroke-width:2.6}
 .brand span{font-size:22px;font-weight:800;letter-spacing:-.6px;white-space:nowrap}
 .brand b{color:var(--blue);font-weight:800}
 .hd .ttl{flex:1;min-width:0;font-size:20px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -57,7 +57,7 @@ svg{display:block}
 .bar .ico{width:25px;height:25px;stroke-width:1.8}
 .bar .on{color:var(--blue)}
 .bar .on .ico{stroke-width:2.2}
-.bar em{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#ff3b5c;color:#fff;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
+.bar em{position:absolute;top:0;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--blue);color:#fff;font-style:normal;font-size:12px;font-weight:700;display:grid;place-items:center}
 .bar.app a,.bar.app button{font-size:12px;letter-spacing:-.5px}
 .chatbar{display:flex;gap:8px;align-items:center;background:#fff;border-radius:24px;border:1px solid var(--line);margin:6px 8px;padding:4px 4px 4px 16px}
 .chatbar input{flex:1;min-width:0;border:0;outline:0;font-size:16px;height:40px;background:none}
@@ -103,6 +103,19 @@ svg{display:block}
 
 /* 5. 홈 (A안) ---------------------------------------------- */
 .big{font-size:clamp(25px,7vw,29px);font-weight:800;line-height:1.28;letter-spacing:-1px;margin:6px 2px 0}
+.hero .hl{flex:1;min-width:0;display:flex;justify-content:center}
+.hero .big{margin:6px 0 0}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.minis{position:relative;flex:none;width:126px;height:150px;margin:2px 4px 0 0}
+.mini{position:absolute;top:6px;width:96px;height:138px;border-radius:16px;background:#fff;border:1.5px solid var(--ink);display:flex;flex-direction:column;align-items:center;padding:14px 6px 8px;box-shadow:0 6px 16px rgba(20,26,46,.10)}
+.mini.b{right:0;transform:rotate(8deg);opacity:.55}
+.mini.f{left:0;transform:rotate(-4deg)}
+.mini .nt{position:absolute;top:5px;width:26px;height:4px;border-radius:2px;background:var(--ink)}
+.mini img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.mini b{margin-top:5px;font-size:13px;font-weight:800}
+.mini small{font-size:12px;color:var(--mute);white-space:nowrap;letter-spacing:-.6px}
+.mini .mr{display:flex;gap:4px;margin-top:auto}
+.mini .mr .ico{width:24px;height:24px;padding:4px;border-radius:8px;background:#eef3ff;color:var(--blue);stroke-width:2.2}
 .chips{display:flex;gap:6px;margin:14px 0;overflow-x:auto;scrollbar-width:none}
 .chips a{flex:none;height:34px;padding:0 15px;border-radius:17px;background:#f1f3f7;font-size:14.5px;font-weight:600;display:flex;align-items:center}
 .chips .on{background:var(--ink);color:#fff}
@@ -114,11 +127,11 @@ svg{display:block}
 .mycard small{display:block;margin-top:2px;font-size:13px;opacity:.88}
 .mycard button,.mycard .go{flex:none;display:flex;align-items:center;gap:2px;height:34px;padding:0 12px;border-radius:10px;background:#fff;color:var(--blue);font-size:14px;font-weight:700}
 .mycard .go .ico{width:16px;height:16px;stroke-width:2.6}
-.grid8{display:grid;grid-template-columns:repeat(4,1fr);row-gap:18px;margin-top:12px;padding:18px 4px;border:1px solid var(--line);border-radius:18px}
+.grid8{display:grid;grid-template-columns:repeat(4,1fr);row-gap:16px;margin-top:16px;padding:4px 0}
 .grid8 a{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:13.5px;font-weight:500;white-space:nowrap;letter-spacing:-.5px}
-.grid8 .ico{width:28px;height:28px;stroke-width:1.7}
+.grid8 .ico{width:50px;height:50px;padding:12px;border-radius:16px;background:var(--soft);stroke-width:1.8}
 .grid8 a{position:relative}
-.grid8 .pt::after{content:attr(data-b);position:absolute;top:-8px;left:calc(50% + 8px);height:19px;padding:0 6px;border-radius:10px;background:#ff3b30;color:#fff;font-size:12px;font-weight:700;line-height:19px;letter-spacing:0}
+.grid8 .pt::after{content:attr(data-b);position:absolute;top:-6px;left:calc(50% + 12px);height:19px;padding:0 6px;border-radius:10px;background:#ff3b30;color:#fff;font-size:12px;font-weight:700;line-height:19px;letter-spacing:0}
 .hrow{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px 4px}
 .hrow::-webkit-scrollbar{display:none}
 .hrow a{flex:0 0 128px;min-width:0}
@@ -823,7 +836,9 @@ const Router = {
 };
 
 /* ---------- 7. Layout (헤더 · 하단 메뉴) ---------- */
-const brand = () => `<a class="brand" href="#/" data-replace aria-label="피플링크 홈">${ico('link')}<span><b>People</b>Link</span></a>`;
+/* 로고: 위 고리 골드, 아래 고리 빨강 */
+const LOGO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2" stroke="#f5b400"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" stroke="#e5322d"/></svg>';
+const brand = () => `<a class="brand" href="#/" data-replace aria-label="피플링크 홈">${LOGO}<span><b>People</b>Link</span></a>`;
 const Layout = {
   header(r, p, out) {
     const h = $('hdr'), kind = (out && out.hdr) || r.hdr || 'home';
@@ -851,10 +866,11 @@ V.home = () => {
   const a = Store.myApp(), d = Store.db, newLeads = d.leads.filter(l => !l.done && !l.demo).length;
   const mine = a
     ? `<div class="mycard"><a class="mc" href="#/myapp"><span class="av" style="width:44px;height:44px">${a.photo && src(a.photo) ? `<img src="${src(a.photo)}" alt="">` : esc(d.me.name.slice(0, 1))}</span><span class="t"><b>${esc(a.appName)}</b><small>방문 ${nf(a.views)} · 새 문의 ${newLeads}</small></span></a><button data-act="shareMine">공유</button></div>`
-    : `<a class="mycard" href="#/make/1"><span class="av" style="width:44px;height:44px">${esc(d.me.name.slice(0, 1))}</span><span class="t"><b>내 앱 만들기</b><small>5분이면 내 이름의 앱이 생겨요</small></span><span class="go">시작${ico('chev')}</span></a>`;
+    : `<a class="mycard" href="#/make/1"><span class="av" style="width:44px;height:44px">${esc(d.me.name.slice(0, 1))}</span><span class="t"><b>내 앱 만들기</b><small>5분이면 완성돼요</small></span><span class="go">시작${ico('chev')}</span></a>`;
   const hot = Store.apps({ sort: 'hot' }).filter(x => x.owner !== 'me').slice(0, 8);
   return `<div class="pg home">
-  <h2 class="big">명함 대신,<br>내 개인 앱</h2>
+  <div class="hero"><div class="hl"><h2 class="big">명함 대신,<br>내 개인 앱</h2></div>
+    <a class="minis" href="#/app/u1" aria-label="개인 앱 예시 보기">${[['u2', 'b'], ['u1', 'f']].map(([id, c]) => { const u = Store.user(id); return `<span class="mini ${c}"><i class="nt"></i><img src="${src(u.photo)}" alt=""><b>${esc(u.name)}</b><small>${esc(u.title)}</small><span class="mr">${ico('phone')}${ico('chat')}${ico('cal')}</span></span>`; }).join('')}</a></div>
   <div class="chips"><a class="on" href="#/" data-replace>전체</a><a href="#/biz">영업</a><a href="#/feed">소식</a><a href="#/partners">파트너</a></div>
   ${mine}
   <nav class="grid8" aria-label="주요 메뉴">${MENU8.map(([i, l, h]) => `<a href="${h === '#/make/1' && a ? '#/myapp' : h}"${h === '#/book' || (h === '#/make/1' && !a) ? ` class="pt" data-b="${h === '#/book' ? 'HOT' : '무료'}"` : ''}>${ico(i)}<span>${h === '#/make/1' && a ? '내 앱' : l}</span></a>`).join('')}</nav>
