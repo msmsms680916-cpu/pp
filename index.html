@@ -486,6 +486,57 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
   .appc .cta{margin-top:8px}
 }
 
+
+/* 14. 움직임 (화면 들어올 때 · 떠 있는 폰 카드 · 눌림) ------- */
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes cardF{from{opacity:0;transform:translateX(60px) rotate(14deg)}to{opacity:1;transform:rotate(-4deg)}}
+@keyframes cardB{from{opacity:0;transform:translateX(80px) rotate(24deg)}to{opacity:.55;transform:rotate(8deg)}}
+@keyframes floatF{0%,100%{transform:rotate(-4deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-8px)}}
+@keyframes floatB{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(10deg) translateY(-5px)}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+@keyframes shine{0%,70%{left:-40%}100%{left:130%}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes spin{from{opacity:0;transform:rotate(-120deg) scale(.7)}to{opacity:1;transform:none}}
+#view.anim .pg>*,#view.anim .papp>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+#view.anim .pg>:nth-child(2),#view.anim .papp>:nth-child(2){animation-delay:.05s}
+#view.anim .pg>:nth-child(3),#view.anim .papp>:nth-child(3){animation-delay:.1s}
+#view.anim .pg>:nth-child(4),#view.anim .papp>:nth-child(4){animation-delay:.15s}
+#view.anim .pg>:nth-child(5),#view.anim .papp>:nth-child(5){animation-delay:.2s}
+#view.anim .pg>:nth-child(6),#view.anim .papp>:nth-child(6){animation-delay:.25s}
+#view.anim .pg>:nth-child(n+7),#view.anim .papp>:nth-child(n+7){animation-delay:.3s}
+#view.anim .pg>.hero{animation:none}
+#view.anim .hero .big{animation:inL .8s cubic-bezier(.2,.8,.2,1) both}
+#view.anim .mini.f{animation:cardF .8s .15s cubic-bezier(.2,.8,.2,1) both,floatF 4s 1.1s ease-in-out infinite}
+#view.anim .mini.b{animation:cardB .9s .05s cubic-bezier(.2,.8,.2,1) both,floatB 5s 1.1s ease-in-out infinite}
+.mini.f{animation:floatF 4s ease-in-out infinite}.mini.b{animation:floatB 5s ease-in-out infinite}
+.mycard{position:relative;overflow:hidden}
+.mycard::after{content:'';position:absolute;top:0;bottom:0;width:30%;left:-40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);animation:shine 4.5s 1s ease-in-out infinite;pointer-events:none}
+.grid8 .pt::after{animation:beat 1.6s ease-in-out infinite}
+#view.anim :is(.grid8,.cats,.dgrid,.m6,.st4,.fq,.pm4,.scats,.acts,.big3,.gds)>*{animation:pop .45s cubic-bezier(.2,.8,.2,1) both}
+#view.anim :is(.grid8,.cats,.dgrid,.m6,.st4,.fq,.pm4,.scats,.acts,.big3,.gds)>:nth-child(2){animation-delay:.04s}
+#view.anim :is(.grid8,.cats,.dgrid,.m6,.st4,.fq,.pm4,.scats,.acts,.big3,.gds)>:nth-child(3){animation-delay:.08s}
+#view.anim :is(.grid8,.cats,.dgrid,.m6,.st4,.fq,.pm4,.scats,.acts,.big3,.gds)>:nth-child(4){animation-delay:.12s}
+#view.anim :is(.grid8,.cats,.dgrid,.m6,.st4,.fq,.pm4,.scats,.acts,.big3,.gds)>:nth-child(5){animation-delay:.16s}
+#view.anim :is(.grid8,.cats,.dgrid,.m6,.st4,.fq,.pm4,.scats,.acts,.big3,.gds)>:nth-child(6){animation-delay:.2s}
+#view.anim :is(.grid8,.cats,.dgrid,.m6,.st4,.fq,.pm4,.scats,.acts,.big3,.gds)>:nth-child(7){animation-delay:.24s}
+#view.anim :is(.grid8,.cats,.dgrid,.m6,.st4,.fq,.pm4,.scats,.acts,.big3,.gds)>:nth-child(n+8){animation-delay:.28s}
+#view.anim :is(.apps,#plist,.list,.hrow,.rvs)>*{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+#view.anim :is(.apps,#plist,.list,.hrow,.rvs)>:nth-child(2){animation-delay:.07s}
+#view.anim :is(.apps,#plist,.list,.hrow,.rvs)>:nth-child(3){animation-delay:.14s}
+#view.anim :is(.apps,#plist,.list,.hrow,.rvs)>:nth-child(4){animation-delay:.21s}
+#view.anim :is(.apps,#plist,.list,.hrow,.rvs)>:nth-child(n+5){animation-delay:.28s}
+#view.anim .post{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+#view.anim .cover{animation:up .6s both}
+#view.anim .prof .pic{animation:pop .6s .15s both}
+.panel svg rect{transform-box:fill-box;transform-origin:bottom}
+#view.anim .panel svg rect{animation:grow .9s .25s cubic-bezier(.2,.8,.2,1) both}
+#view.anim .donut svg{animation:spin .9s .2s cubic-bezier(.2,.8,.2,1) both}
+:is(button,a):active{transition:transform .08s}
+:is(.grid8 a,.cats button,.dgrid button,.m6 button,.fq button,.pm4 button,.scats button,.acts button,.big3 button,.appc,.btn,.mycard,.hrow a,.chips a):active{transform:scale(.95)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
 /* 13. 시트·토스트·대화상자 --------------------------------- */
 #dim{position:fixed;inset:0;background:rgba(10,20,50,.45);opacity:0;pointer-events:none;transition:.2s;z-index:20}
 #dim.on{opacity:1;pointer-events:auto}
@@ -830,11 +881,20 @@ const Router = {
     if (out && out.redirect) return this.go(out.redirect, true);
     this.cur = hit;
     Layout.header(r, p, out); Layout.tabs(r, p, out);
-    v.innerHTML = (out && out.html) || out || ''; v.scrollTop = keep ? y : 0;
+    v.classList.remove('anim'); v.innerHTML = (out && out.html) || out || ''; v.scrollTop = keep ? y : 0;
+    if (!keep) { void v.offsetWidth; v.classList.add('anim'); countUp(v); }
     if (r.after) r.after(p);
   }
 };
 
+/* 숫자가 0부터 올라가는 효과 (data-n 붙은 곳) */
+function countUp(root) {
+  root.querySelectorAll('[data-n]').forEach(el => {
+    const end = +el.dataset.n, t0 = performance.now(), dur = 900;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), v = Math.round(end * (1 - Math.pow(1 - k, 3))); el.firstChild.textContent = nf(v); if (k < 1) requestAnimationFrame(step); };
+    if (end > 0 && !matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(step);
+  });
+}
 /* ---------- 7. Layout (헤더 · 하단 메뉴) ---------- */
 /* 로고: 위 고리 골드, 아래 고리 빨강 */
 const LOGO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2" stroke="#f5b400"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" stroke="#e5322d"/></svg>';
@@ -1044,7 +1104,7 @@ V.biz = () => {
   const kc = { 예약: ['#e8efff', '#1f5cff'], 상담: ['#f1f3f7', '#3d4559'], 문의: ['#f1f3f7', '#3d4559'] };
   return `<div class="pg">
   <div class="seg"><div>${[['day', '오늘'], ['week', '이번 주'], ['month', '이번 달'], ['year', '올해']].map(([k, l]) => `<button data-act="bper" data-k="${k}" class="${BF.p === k ? 'on' : ''}">${k === 'day' ? ico('cal') : ''}${l}</button>`).join('')}</div><button class="rb" data-act="calPick" aria-label="날짜 선택">${ico('cal')}</button></div>
-  <div class="st4">${[['eye', BF.p === 'day' ? '오늘 방문자' : '방문자', nf(s[0]), '명', s[4]], ['people', '누적 방문자', nf(s[1]), '명'], ['msg', BF.p === 'day' ? '오늘 문의' : '문의/상담', nf(s[2] + Store.db.leads.filter(l => !l.demo && l.kind !== '예약').length), '건'], ['calcheck', BF.p === 'day' ? '오늘 예약' : '예약', nf(s[3] + Store.db.leads.filter(l => !l.demo && l.kind === '예약').length), '건']].map(([i, l, n, u, e]) => `<div>${ico(i)}<span>${l}</span><b>${n}<small>${u}</small></b>${e ? `<em>▲ ${e}</em>` : ''}</div>`).join('')}</div>
+  <div class="st4">${[['eye', BF.p === 'day' ? '오늘 방문자' : '방문자', nf(s[0]), '명', s[4]], ['people', '누적 방문자', nf(s[1]), '명'], ['msg', BF.p === 'day' ? '오늘 문의' : '문의/상담', nf(s[2] + Store.db.leads.filter(l => !l.demo && l.kind !== '예약').length), '건'], ['calcheck', BF.p === 'day' ? '오늘 예약' : '예약', nf(s[3] + Store.db.leads.filter(l => !l.demo && l.kind === '예약').length), '건']].map(([i, l, n, u, e]) => `<div>${ico(i)}<span>${l}</span><b data-n="${n.replace(/,/g, '')}">${n}<small>${u}</small></b>${e ? `<em>▲ ${e}</em>` : ''}</div>`).join('')}</div>
   <div class="m6">${[['bag', '상품관리', 'goodsMgr'], ['people', '고객관리', 'go" data-h="#/clients'], ['calcheck', '예약관리', 'go" data-h="#/book'], ['msg', '상담/문의', 'go" data-h="#/inbox'], ['bars', '통계분석', 'jump" data-to="dash'], ['share', '앱 공유', 'shareMine']].map(([i, l, act]) => `<button data-act="${act}">${ico(i)}${l}</button>`).join('')}</div>
   <div class="dash2" id="dash">
     <div class="panel"><h4>${ico('bars', '', 'stroke-width:3.2')}월별 영업 실적${ico('chev', 'ar')}</h4><div class="sum">이번 달 실적 <b>8,460,000원</b><em>▲ +18%</em></div>${barChart()}</div>
@@ -1207,7 +1267,7 @@ const A = {
   postCta: b => { const x = Store.db.posts.find(p => p.id === b.dataset.id); if (x.cta === 'app') return go('#/app/' + x.by); if (x.cta === 'goods') { go('#/app/' + x.by); setTimeout(() => A.jump({ dataset: { to: 'sec-goods' } }), 300); return; } if (x.cta === 'ask') return go('#/chat/' + x.by); x.joined = !x.joined; Store.save(); Router.render(true); toast(x.joined ? '참여 신청했어요! 정하늘님께 알림이 갔어요' : '참여를 취소했어요'); },
   postMenu: b => { const x = Store.db.posts.find(p => p.id === b.dataset.id); if (x.by === 'me') { confirmBox('소식 삭제', '이 소식을 지울까요?', '삭제').then(ok => { if (!ok) return; Store.db.posts = Store.db.posts.filter(p => p !== x); Store.save(); Router.render(true); }); } else go('#/s/report/' + x.by); },
   /* 영업 관리 */
-  bper: b => { BF.p = b.dataset.k; Router.render(true); },
+  bper: b => { BF.p = b.dataset.k; Router.render(true); countUp($('view')); },
   calPick: () => toast('기간 직접 선택은 준비 중이에요'),
   goodsMgr: () => { if (needApp()) return; const a = Store.myApp(); Object.assign(Store.db.draft, { cat: a.cat, design: a.design, appName: a.appName, field: a.field, intro: a.intro, photo: a.photo, goods: a.goods.map(x => ({ ...x })), phone: a.phone, kakao: a.kakao, sns: a.sns, web: a.web, features: { ...a.features }, eventText: a.event ? a.event.t : '' }); Store.save(); go('#/make/3'); },
   leadDone: b => { const l = Store.db.leads.find(x => x.id === b.dataset.id); l.done = true; Store.save(); Router.render(true); toast('처리 완료로 바꿨어요'); },
