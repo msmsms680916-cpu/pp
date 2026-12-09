@@ -238,6 +238,8 @@ select.inp{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns=
 .ch{display:flex;align-items:center;gap:6px;min-width:0}
 .ch .ci{width:38px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
 .ch>b{font-size:14.5px;font-weight:800;white-space:nowrap}
+.weblk{display:inline-flex;align-items:center;gap:6px;margin:8px 0 2px;max-width:100%;padding:0 12px;height:34px;border-radius:17px;background:#f2f6ff;color:#1f5fd6;font-size:13.5px;font-weight:700}.weblk span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}.weblk .ico{width:16px;height:16px;flex:none}
+.chw{min-width:0}.chh{display:block;margin:4px 0 0 44px;font-size:12px;color:#7b8496;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ch input{flex:1;min-width:0;height:38px;border:1.5px solid #d6dcea;border-radius:12px;padding:0 10px;font-size:14.5px;outline:0}
 .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
 .feat label{display:flex;align-items:center;justify-content:center;gap:4px;height:46px;border-radius:12px;border:1.5px solid #dfe4ee;background:#fff;font-size:clamp(12.5px,3.3vw,15px);font-weight:700;white-space:nowrap;letter-spacing:-.6px;box-shadow:0 1px 4px rgba(30,50,100,.06)}
@@ -877,6 +879,11 @@ const Store = {
 
 /* ---------- 공통 도우미 ---------- */
 const $ = id => document.getElementById(id);
+/* 링크 자동 완성: http:// 없이 넣어도, 인스타는 아이디만 넣어도 주소로 바꿔 줌 */
+const toUrl = v => { v = String(v || '').trim().replace(/\s+/g, ''); if (!v) return ''; return /^https?:\/\//i.test(v) ? v : 'https://' + v.replace(/^\/+/, ''); };
+const snsUrl = v => { v = String(v || '').trim().replace(/\s+/g, ''); if (!v) return ''; return /[./]/.test(v) ? toUrl(v) : 'https://instagram.com/' + v.replace(/^@+/, ''); };
+const hostOf = u => String(u || '').replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+const linkHint = (k, v) => { const u = k === 'sns' ? snsUrl(v) : toUrl(v); return u ? '연결 주소 → ' + hostOf(u) : (k === 'sns' ? '인스타 아이디만 넣으면 돼요' : 'http:// 없이 주소만 넣으면 돼요'); };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = n => Number(n || 0).toLocaleString('ko-KR');
 const src = k => (k && k.startsWith('data:')) ? k : IMG[k];
@@ -1035,7 +1042,7 @@ V.make = ({ step }) => {
     <div class="btns"><button class="btn gry" data-act="back">${ico('back')}이전</button><button class="btn pri" data-act="next" data-n="3">다음${ico('chev')}</button></div></div></div>` }; }
   /* 3단계 */
   const gl = d.goods.map((x, i) => `<div><button style="display:contents" data-act="editGoods" data-i="${i}" aria-label="${esc(x.n)} 수정">${x.img && src(x.img) ? `<img src="${src(x.img)}" alt="">` : `<span class="gi">${ico('box')}</span>`}<span>${esc(x.n)}</span></button><span class="pen" aria-hidden="true">${ico('pencil')}</span></div>`).join('');
-  const ch = (k, ic, bg, l, ph, req) => `<label class="ch"><span class="ci" style="background:${bg}">${ic}</span><b>${l}${req ? '<span class="req">*</span>' : ''}</b><input name="${k}" value="${esc(d[k])}" placeholder="${ph}" ${k === 'phone' ? 'inputmode="tel" maxlength="20"' : 'maxlength="80"'}></label>`;
+  const ch = (k, ic, bg, l, ph, req) => `${k === 'sns' || k === 'web' ? '<div class="chw">' : ''}<label class="ch"><span class="ci" style="background:${bg}">${ic}</span><b>${l}${req ? '<span class="req">*</span>' : ''}</b><input name="${k}" value="${esc(d[k])}" placeholder="${ph}" ${k === 'phone' ? 'inputmode="tel" maxlength="20"' : k === 'sns' || k === 'web' ? 'inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120"' : 'maxlength="80"'}></label>${k === 'sns' || k === 'web' ? `<small class="chh" id="h_${k}">${esc(linkHint(k, d[k]))}</small></div>` : ''}`;
   return { tab: 'myapp', html: `<div class="pg">${makeHead('정보 입력', '고객에게 보여 줄 내용을 채워요')}${stepBar(3)}
     <form class="stepcard frm" data-form="info" novalidate>
       <div class="top"><label class="photo" aria-label="사진 올리기">${d.photo && src(d.photo) ? `<img src="${src(d.photo)}" alt="">` : `<span class="ph">${ico('user')}</span>`}<span class="cam">${ico('camera')}</span><input type="file" accept="image/*" data-up="photo"></label>
@@ -1045,7 +1052,7 @@ V.make = ({ step }) => {
       <div class="fl"><div class="gh"><b><svg class="ico" viewBox="0 0 24 24" style="color:#1f7bff;width:26px;height:26px"><path d="M12 2.5 3.5 7v10L12 21.5 20.5 17V7z" fill="currentColor"/><path d="M3.5 7 12 11.5 20.5 7M12 11.5v10" stroke="#fff" stroke-width="1.4" fill="none"/></svg>상품·서비스 등록</b><small>(최대 ${CONFIG.maxGoods}개까지 등록 가능)</small><button type="button" data-act="addGoods">${ico('plus')}상품/서비스 추가</button></div>
         <div class="goods">${gl}${d.goods.length < CONFIG.maxGoods ? `<button type="button" class="add" data-act="addGoods"><i>${ico('plus')}</i>추가 등록</button>` : ''}</div></div>
       <div class="fl"><b>${ico('phone')}연락처 및 채널 연결</b>
-        <div class="chs ch4">${ch('phone', ico('phone'), '#e7efff', '전화번호', '010-1234-5678', 1)}${ch('kakao', KAKAO.replace('width:34px;height:34px', 'width:30px;height:30px'), '#fff', '카카오톡 ID', '필수는 아니에요')}${ch('sns', INSTA, '#fff0f6', 'SNS 링크', '예) https://instagram.com/...')}${ch('web', ico('link'), '#eef3ff', '홈페이지·링크', '예) https://...')}</div></div>
+        <div class="chs ch4">${ch('phone', ico('phone'), '#e7efff', '전화번호', '010-1234-5678', 1)}${ch('kakao', KAKAO.replace('width:34px;height:34px', 'width:30px;height:30px'), '#fff', '카카오톡 ID', '필수는 아니에요')}${ch('sns', INSTA, '#fff0f6', '인스타 ID', '아이디만 · 예) kumdong')}${ch('web', ico('link'), '#eef3ff', '홈페이지', '주소만 · 예) naver.me/abc')}</div></div>
       <div class="fl"><b>${ico('gear')}기능 설정 <small>(원하는 기능을 선택하세요)</small></b>
         <div class="feat">${[['book', 'cal', '예약하기'], ['consult', 'chat', '상담하기'], ['ask', 'msg', '문의하기'], ['event', 'star', '이벤트/공지']].map(([k, i, l]) => `<label><input type="checkbox" name="f_${k}" ${d.features[k] ? 'checked' : ''}>${ico(i)}${l}</label>`).join('')}</div>
         <input class="inp" name="eventText" id="evIn" maxlength="40" value="${esc(d.eventText)}" placeholder="이벤트/공지 문구 (예: 첫 상담 고객 10% 할인)" ${d.features.event ? '' : 'hidden'}></div>
@@ -1073,7 +1080,7 @@ function appPage(a, mode) {
   const html = `<div class="papp" style="--tc:${ds.c};--tcs:${ds.s}">
     <div class="cover">${cover}</div>
     <div class="prof"><div class="pic">${pic}</div><div class="info"><h1>${esc(a.name)} ${a.title && a.title !== a.field ? `<small>${esc(a.title)}</small>` : ''}${a.verified ? VF : ''}</h1><div class="fld">${esc(a.field || '')}</div></div></div>
-    <p class="intro">${esc(a.intro || '자기소개를 입력하면 여기에 보여요.')}</p>
+    <p class="intro">${esc(a.intro || '자기소개를 입력하면 여기에 보여요.')}</p>${a.web ? `<button class="weblk" data-act="web" data-a="${a.id}">${ico('link')}<span>${esc(hostOf(toUrl(a.web)))}</span>${ico('chev')}</button>` : ''}
     <div class="acts"><button data-act="call" data-a="${a.id}">${ico('phone', '', 'color:#1f7bff;fill:#1f7bff;stroke:none')}전화하기</button><button data-act="kakao" data-a="${a.id}">${KAKAO}카카오톡</button><button data-act="sns" data-a="${a.id}">${INSTA}인스타그램</button><button data-act="${mode === 'preview' ? 'publish' : 'share'}" data-a="${a.id}">${ico('link', '', 'color:#1f7bff;stroke-width:2.6')}공유하기</button></div>
     <div class="apills" id="apills"><button class="on" data-act="jump" data-to="top">${ico('home')}홈</button><button data-act="jump" data-to="sec-goods">${ico('box')}상품·서비스</button>${d.book ? `<button data-act="book" data-a="${a.id}">${ico('cal')}예약하기</button>` : ''}<button data-act="jump" data-to="sec-rev">${ico('star')}후기</button><button data-act="jump" data-to="sec-news">${ico('mega')}소식</button></div>
     <div class="box" id="sec-goods"><div class="sec-h"><svg class="ico" viewBox="0 0 24 24" style="color:#1f7bff">${P.gem}</svg>주요 상품·서비스</div><div class="gds">${gd || '<p class="note">등록된 상품이 없어요</p>'}</div></div>
@@ -1394,7 +1401,8 @@ const A = {
   jump: b => { const t = b.dataset.to, v = $('view'); if (t === 'top') v.scrollTo({ top: 0, behavior: 'smooth' }); else { const e = $(t); if (e) v.scrollTo({ top: e.offsetTop - 8, behavior: 'smooth' }); } document.querySelectorAll('#apills button,.bar.app button').forEach(x => x.classList.toggle('on', x.dataset.to === t)); },
   call: b => { const a = userOrDraft(b.dataset.a); if (!a.phone) return toast('등록된 전화번호가 없어요 (시연용 앱)'); location.href = 'tel:' + a.phone.replace(/[^\d+]/g, ''); },
   kakao: b => { const a = userOrDraft(b.dataset.a); toast(a.kakao ? `카카오톡 ID: ${a.kakao}` : '카톡 ID가 없어요. 상담하기를 이용해 주세요'); },
-  sns: b => { const a = userOrDraft(b.dataset.a); if (!a.sns) return toast('등록된 SNS가 없어요'); if (/^https?:\/\//.test(a.sns)) window.open(a.sns, '_blank', 'noopener'); else toast(a.sns); },
+  sns: b => { const a = userOrDraft(b.dataset.a), u = snsUrl(a.sns); if (!u) return toast('등록된 인스타그램이 없어요'); window.open(u, '_blank', 'noopener'); },
+  web: b => { const a = userOrDraft(b.dataset.a), u = toUrl(a.web); if (!u) return toast('등록된 홈페이지가 없어요'); window.open(u, '_blank', 'noopener'); },
   share: b => go('#/s/share/' + b.dataset.a),
   shareMine: () => { if (needApp()) return; go('#/s/share/' + Store.myApp().id, inSheet()); },
   book: b => { const id = b.dataset.a; if (id === 'draft') return toast('미리보기 화면이에요. 앱을 만든 뒤 고객이 예약할 수 있어요'); go('#/s/book/' + id, inSheet()); },
@@ -1527,6 +1535,7 @@ function bind() {
   });
   document.addEventListener('input', e => {
     const t = e.target; t.classList && t.classList.remove('bad');
+    if ((t.name === 'sns' || t.name === 'web') && $('h_' + t.name)) $('h_' + t.name).textContent = linkHint(t.name, t.value);
     if (t.dataset.count) $(t.dataset.count).textContent = `${t.value.length} / ${t.maxLength}자`;
     if (t.id === 'sq') { SF.q = t.value.trim(); SF.n = 6; clearTimeout(bind.t); bind.t = setTimeout(() => { const l = Store.apps(SF); $('apps').innerHTML = l.slice(0, SF.n).map(appCard).join('') || '<div class="emp" style="grid-column:1/-1">검색 결과가 없어요</div>'; }, 180); }
     if (t.id === 'pq') { PF.q = t.value.trim(); clearTimeout(bind.t); bind.t = setTimeout(() => { let l = Store.partners(); const q = PF.q.toLowerCase(); if (q) l = l.filter(u => (u.name + u.ptag + u.tags + u.appName).toLowerCase().includes(q)); $('plist').innerHTML = l.slice(0, q ? 99 : 4).map(partnerRow).join('') || '<div class="emp">검색 결과가 없어요</div>'; }, 180); }
