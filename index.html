@@ -1004,7 +1004,7 @@ V.home = () => {
   return `<div class="pg home">
   <div class="hero"><div class="hl"><div><h2 class="big">명함 대신,<br>내 개인 앱</h2><p class="sub">5분 만에 만들고<br>바로 공유하세요</p></div></div>
     <a class="minis" href="#/app/u1" aria-label="개인 앱 예시 보기">${[['u2', 'b'], ['u1', 'f']].map(([id, c]) => { const u = Store.user(id); return `<span class="mini ${c}"><i class="nt"></i><img src="${src(u.photo)}" alt=""><b>${esc(u.name)}</b><small>${esc(u.title)}</small><span class="mr">${ico('phone')}${ico('chat')}${ico('cal')}</span></span>`; }).join('')}</a></div>
-  <div class="chips"><a class="on" href="#/" data-replace>전체</a><a href="#/biz">영업</a><a href="#/feed">소식</a><a href="#/partners">파트너</a></div>
+  <div class="chips"><a class="on" href="#/" data-replace>전체</a><a href="#/biz">업무</a><a href="#/feed">소식</a><a href="#/partners">파트너</a></div>
   ${mine}
   <nav class="grid8" aria-label="주요 메뉴">${MENU8.map(([i, l, h]) => `<a href="${h === '#/make/1' && a ? '#/myapp' : h}"${h === '#/book' || (h === '#/make/1' && !a) ? ` class="pt" data-b="${h === '#/book' ? 'HOT' : '무료'}"` : ''}>${ico(i)}<span>${h === '#/make/1' && a ? '내 앱' : l}</span></a>`).join('')}</nav>
   <nav class="more4" aria-label="추가 기능">${[['#/notice', 'mega', '단체 공지'], ['#/hq', 'building', '본사·성과'], ['#/gift', 'gift', '선물하기'], ['#/shop', 'bag', '쇼핑몰']].map(([h, i, l]) => `<a href="${h}">${ico(i)}${l}</a>`).join('')}</nav>
